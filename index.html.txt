@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARYAN KHAN | Official Portfolio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090909;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #40341f;
+}
+
+.logo {
+  color: #d5b36b;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero {
+  padding: 25px;
+  text-align: center;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 430px;
+  height: 470px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 5px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  margin: 25px 0 10px;
+  color: #d5b36b;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #aaa;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+button {
+  background: #d5b36b;
+  color: #090909;
+  padding: 15px 25px;
+  border: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+section {
+  padding: 35px 22px;
+}
+
+h2 {
+  color: #d5b36b;
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+p {
+  color: #bbb;
+  line-height: 1.8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 14px;
+  background: #171717;
+  color: white;
+  border: 1px solid #806b45;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #d5b36b;
+  border-top: 1px solid #40341f;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ARYAN KHAN</div>
+  <div style="color:#d5b36b">PORTFOLIO</div>
+</header>
+
+<div class="hero">
+  <img src="model_full.webp" alt="Aryan Khan">
+
+  <h1>ARYAN KHAN</h1>
+  <p class="subtitle">THE STYLE • THE PRESENCE • THE STAR</p>
+
+  <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    APPROACH FOR MODELING
+  </button>
+</div>
+
+<section>
+  <h2>About The Model</h2>
+  <p>
+    Meet Aryan Khan — a fresh face with a confident
+    presence and a passion for fashion, photography
+    and creative collaborations.
+  </p>
+</section>
+
+<section>
+  <h2>Model Portfolio</h2>
+
+  <div class="gallery">
+    <img src="model_full.webp" alt="Portfolio photo 1">
+    <img src="model_portrait.jpg" alt="Portfolio photo 2">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Work With Aryan</h2>
+  <p>Brands, agencies and photographers can approach
+  Aryan for professional modeling projects.</p>
+
+  <form id="bookingForm">
+    <input id="name" placeholder="Your Name" required>
+    <input id="email" type="email" placeholder="Your Email" required>
+
+    <select id="project" required>
+      <option value="">Select Project Type</option>
+      <option>Fashion Modeling</option>
+      <option>Brand Advertisement</option>
+      <option>Photoshoot</option>
+      <option>Commercial Campaign</option>
+      <option>Other Collaboration</option>
+    </select>
+
+    <textarea id="message" placeholder="Project Details" required></textarea>
+
+    <button type="submit">SEND MODELING REQUEST</button>
+  </form>
+  <p id="status"></p>
+</section>
+
+<footer>
+  © 2026 ARYAN KHAN | OFFICIAL MODEL PORTFOLIO
+</footer>
+
+<script>
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const project = document.getElementById("project").value;
+  const message = document.getElementById("message").value;
+
+  if (window.AndroidModel) {
+    AndroidModel.sendInquiry(name, email, project, message);
+  } else {
+    const body = encodeURIComponent(
+      "Name: " + name +
+      "\nEmail: " + email +
+      "\nProject: " + project +
+      "\nDetails: " + message
+    );
+
+    window.location.href =
+      "mailto:bookings@example.com?subject=Modeling Inquiry&body=" + body;
+  }
+
+  document.getElementById("status").innerText =
+    "Your inquiry is being prepared!";
+});
+</script>
+
+</body>
+</html>
